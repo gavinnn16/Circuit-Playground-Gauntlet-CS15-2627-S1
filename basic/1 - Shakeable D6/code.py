@@ -4,18 +4,21 @@ Whenever user shakes the Circuit Playground Express:
     - The Circuit Playground Express lights up that many NeoPixels in a color of your choice.
 """
 from adafruit_circuitplayground.express import cpx
+import random
+import time
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+
+cpx.pixels.brightness = 0.3
+dice_roll = 0
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if cpx.shake():
+        time.sleep(0.5)
+        cpx.pixels.fill((0, 0, 0))
+        print("Shake detected!")
+        dice_roll = random.randint(1, 6)
+        print(f"You rolled a {dice_roll}")
+        for i in range(dice_roll):
+            cpx.pixels[i] = (255, 0, 0)
+
+
